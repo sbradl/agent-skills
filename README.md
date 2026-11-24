@@ -18,22 +18,22 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
 
 - **`setup`**: Notes how the project works: issue tracker, commits, branching.
   - When: At the start of a project, and again when the way of working changes.
-  - Why: Every other skill needs to know the tracker and the commit rules. Written down once, the agent neither guesses nor asks again in every session.
+  - Why: Every other skill needs to know the tracker and the commit rules. Written down once, the agent neither guesses nor asks again in every session. No tracker yet? Issues can also live as Markdown files in the repo.
   - Writes: `docs/setup.md`
 - **`vision`**: Captures the product vision, or revises it.
   - When: At the start, and again when the direction changes.
-  - Why: Without a written vision nothing says what belongs in the product and what does not. It is the yardstick the backlog is measured against, so it stays short and holds only the big picture.
+  - Why: Without a written vision nothing says what belongs in the product and what does not. It stays short and holds only the big picture. You talk first, and the agent only asks; feature details that come up along the way become issues instead of bloating the vision.
   - Writes: `docs/vision.md`
 - **`ddd`**: Leads a group session to find the shared language.
   - When: With the whole group in one room, to talk through how a part of the business works.
-  - Why: Two words for one thing, or one word for two things, end up as misunderstandings and confusing code. A session settles the terms with the people who know the business, and the agent then uses them everywhere. It also helps to carry the concepts over into code: for each central one the session notes which building block it could become, such as an entity, a value object or an aggregate, and `build` picks these ideas up.
+  - Why: Two words for one thing, or one word for two things, end up as misunderstandings and confusing code. A session settles the terms with the people who know the business, and the agent then uses them everywhere. It also helps to carry the concepts over into code: for each central one the session notes which building block it could become, such as an entity, a value object or an aggregate, and `build` picks these ideas up. During the session the agent is the scribe: it records in the group's own words and speaks up only when the group contradicts itself. At the end it checks the results against every document and issue in the project.
   - Writes: `docs/contexts/`
 - **`issues`**: Works on the issues in the tracker. It has three operations:
   - Create: turns notes into issues, one per feature or topic. For getting ideas out of notes and documents and into the tracker.
   - Refine: an interview until every acceptance criterion can be checked. For an issue that is not yet clear enough to build.
   - Split: comes in two kinds. Splitting into feature issues shrinks a feature that is too big: parts move out into issues of their own. Splitting into subtasks keeps the feature as it is and breaks it into pieces that can be built one after the other.
   - When: Before building: when there are new notes, when acceptance criteria are unclear, when an issue is too big.
-  - Why: An issue is the one place where a requirement lives, with acceptance criteria that tell done from not done. An agent left with unclear criteria fills the gap by inventing, so such an issue stays blocked until it is refined.
+  - Why: An issue is the one place where a requirement lives, with acceptance criteria that tell done from not done. An agent left with unclear criteria fills the gap by inventing, so such an issue stays blocked until it is refined. Each requirement lives in one place only: where a document repeats an issue, the text is replaced by a link to the issue.
   - Writes: the tracker
 - **`backlog-review`**: Compares the top of the backlog with the vision. Changes nothing.
   - When: Now and then, to see whether the backlog still fits the vision.
@@ -45,15 +45,15 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - Writes: nothing
 - **`build`**: Builds an issue test-first. Starts with a design session that you lead, run by `design`. The agent writes most of the code, but every few red-green cycles you write a test or an implementation yourself. How often is set in `setup` or when calling `build`.
   - When: An issue is ready to be built.
-  - Why: The design and the choice of what to test are yours, so nothing is built on a design nobody decided. Going one test at a time keeps the agent from writing more than was asked for.
+  - Why: The design and the choice of what to test are yours, so nothing is built on a design nobody decided. Going one test at a time keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent then writes the simplest code that makes it pass.
   - Writes: code
 - **`commit`**: Conventional commits, one per logical change, plus a changelog for end users.
   - When: The work is done. You review and push.
-  - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands.
+  - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in.
   - Writes: git, `CHANGELOG.json`
 - **`research`**: Looks into a question and writes a note with sources.
   - When: Any time a question needs sources.
-  - Why: An agent answering from memory may be wrong or out of date. A note built on first-hand sources can be checked and used again.
+  - Why: An agent answering from memory may be wrong or out of date. A note built on first-hand sources can be checked and used again. Besides the findings, each note recommends up to three short reads, about 15 minutes each, so you can get into the topic yourself.
   - Writes: `docs/research/`
 - **`help-me`**: For when it is unclear what to do next. Asks a few questions, then lists options with pros and cons.
   - When: Any time, also in the middle of another skill.
