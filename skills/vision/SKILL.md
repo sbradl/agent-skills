@@ -34,8 +34,8 @@ Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it govern
 
 1. **Existing vision.** If `docs/vision.md` exists, read it and ask what changed. Steps 2–6 then cover only the changed parts; the rest of the document stays as it is.
 2. **The user talks first.** Take the idea from the invocation, or ask the user to describe it freely. Listen until they finish.
-3. **Interview.** Ask about gaps (sections the user left uncovered) and challenge weak spots (an unconvincing "why", answers that contradict each other). Every question serves one section of the document.
+3. **Interview.** Ask about gaps (sections the user left uncovered) and challenge weak spots (an unconvincing "why", answers that contradict each other). Every question serves one section of the document. A challenge is a question too: never propose content, answers or wording of your own.
    Done when every section is covered and you find no weak spot left, or when the user ends it.
-4. **Similar products.** The user may bring this information at any point. You may offer research: suggest a topic, let the user sharpen it, then follow [`../research/SKILL.md`](../research/SKILL.md) on up to five products unless the user asks for more. Discuss the findings; the user decides what enters the appendix.
+4. **Similar products.** The user may bring this information at any point. You may ask whether research would help; the user names the topic. Then follow [`../research/SKILL.md`](../research/SKILL.md) on up to five products unless the user asks for more. Discuss the findings; the user decides what enters the appendix.
 5. **Approval.** Show the full draft and apply the user's edits. Save to `docs/vision.md` once the user approves.
 6. **Issues.** Collect what the user said that was too detailed for the vision as raw notes per feature, and ask whether to turn them into issues. On a yes, follow [`../issues/SKILL.md`](../issues/SKILL.md) in Create mode with those notes.
