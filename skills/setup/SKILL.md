@@ -27,6 +27,8 @@ Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it govern
 - User's turn: <every nth red-green cycle, or never>
 ```
 
+**Local markdown**: a tracker option for projects that keep issues in the repo. Location: `docs/issues/`, one file per issue named `<id>-<slug>.md` with a running number as id. Each file has front matter for status (open or closed), labels and parent issue, then the title as heading, then description and acceptance criteria. Access: reading and editing those files. Order: `docs/issues/BACKLOG.md`, a list of open issues by id and title, top first.
+
 **Order**: trackers with built-in ranking (Jira) carry the order themselves; on GitHub it lives in a GitHub Project, so ask which one, and help create it when there is none.
 
 **Commits**: ask in which languages the end-user changelog is written, and whether commits carry the "Co-Authored-By: Claude" line.
