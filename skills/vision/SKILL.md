@@ -20,10 +20,12 @@ Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it govern
 ## What it does
 ## What sets it apart
 ## What it won't be
+## How we know we succeeded
 ## Appendix
 ```
 
 - "Why it exists" carries the most weight.
+- "How we know we succeeded" answers one question: how will everyone involved know that they succeeded, a month or a year after the project ended? Everyone means the people who want the software for their business goals and the developers. The answers are signs that someone can observe. The question comes from "Delight Your Users" in *The Pragmatic Programmer* (Thomas, Hunt, 20th anniversary edition).
 - "What it does" stays at **elevator pitch** altitude: the few core capabilities of the product as it should exist, in one short paragraph or a handful of bullets. Feature details and anything meant for later become issues (step 6).
 - The vision stands alone: it holds the big picture and never refers to issues.
 - The appendix is optional: findings about similar products and what this one should do better, each with its source.
