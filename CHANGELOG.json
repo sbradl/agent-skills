@@ -5,6 +5,10 @@
       "en": "Review changed code with /review-code. It gives an overview, then shows one piece at a time with before, after and why. You give your opinion first, then the agent names what you missed and fixes what you decide. /build now ends with this review."
     },
     {
+      "id": "build-reads-code-rules",
+      "en": "/build now reads the rules for good code before it writes any code, not only when it cleans up and reviews. Link them into .claude/rules and they apply to all code the agent writes, also without a skill."
+    },
+    {
       "id": "architecture-skill",
       "en": "Write down your architecture with /architecture, from existing code or in a system design session with the team."
     },

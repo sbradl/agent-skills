@@ -60,7 +60,7 @@ The price is your time and attention. Long unsupervised runs can work well where
   - Writes: the tracker (the design as a note on the issue)
 - **`build`**: Builds an issue test-first. Starts with a design session that you lead, run by `design`. The agent writes most of the code, but every few red-green cycles you write a test or an implementation yourself. How often is set in `setup` or when calling `build`.
   - When: An issue is ready to be built.
-  - Why: The sketch and the choice of what to test are yours, so nothing is built on a design nobody decided. It follows [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) by Kent Beck: a list of tests that grows as new cases turn up, then one test at a time, which keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent checks that it really proves what its name says. Another one then writes the simplest code that makes it pass, and another one cleans up. That is where the inside of the code gets its design.
+  - Why: The sketch and the choice of what to test are yours, so nothing is built on a design nobody decided. It follows [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) by Kent Beck: a list of tests that grows as new cases turn up, then one test at a time, which keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent checks that it really proves what its name says. Another one then writes the simplest code that makes it pass, and another one cleans up. That is where the inside of the code gets its design. All of them read the [rules for good code](skills/review-code/GOOD-CODE.md) before they write, the same ones `review-code` checks against.
   - Writes: code, the tracker, git after every cycle, `CHANGELOG.json` at the end
 - **`review-code`**: Guides you through reviewing changed code. First an overview, then one piece at a time, with before and after, what was done and why. After each piece you give your opinion or say "continue"; then the agent names what you missed.
   - When: `build` ends with it. It can also be called on its own, for any change.
@@ -92,16 +92,19 @@ The paths are inside the project where the skill runs. A skill that creates or c
 Link the skills into the project:
 
 ```sh
-mkdir -p .claude/skills
+mkdir -p .claude/skills .claude/rules
 ln -s /path/to/agent-skills/WORKING-AGREEMENT.md .claude/
 ln -s /path/to/agent-skills/skills/* .claude/skills/
+ln -s /path/to/agent-skills/skills/review-code/GOOD-CODE.md .claude/rules/
 ```
+
+The last link makes the [rules for good code](skills/review-code/GOOD-CODE.md) apply to all code the agent writes, also when no skill is running. Claude Code loads them at the start of every session. It asks once per project whether it may load files from outside the project; the rules only load after a yes. To have them in all your projects without that question, link the file into `~/.claude/rules/` instead.
 
 The working agreement has to be linked as well, because the skills look for it two folders up.
 
 After that, start with `/setup`. Apart from `research`, no skill starts on its own. They run when called.
 
-The repo also has a plugin manifest, so `claude --plugin-dir /path/to/agent-skills` should work too. The skills are then called `/agent-skills:setup` and so on. That route is little tested.
+The repo also has a plugin manifest, so `claude --plugin-dir /path/to/agent-skills` should work too. The skills are then called `/agent-skills:setup` and so on. That route is little tested, and the rules for good code still need their link.
 
 ## License
 
