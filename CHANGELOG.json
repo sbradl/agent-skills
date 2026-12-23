@@ -25,6 +25,14 @@
     {
       "id": "design-and-build-follow-architecture",
       "en": "/design and /build follow your written architecture. It replaces the check against Clean Architecture."
+    },
+    {
+      "id": "build-follows-canon-tdd",
+      "en": "/build follows Kent Beck's Canon TDD: it cleans up after each passing test, and the test list grows when new cases turn up."
+    },
+    {
+      "id": "design-is-a-rough-sketch",
+      "en": "/design ends with a rough sketch. The details emerge while building."
     }
   ],
   "fixed": [
