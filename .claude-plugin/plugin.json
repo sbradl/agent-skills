@@ -1,5 +1,6 @@
 {
   "name": "agile-skills",
   "description": "Agile skills that keep the decisions with the user: vision, shared language, architecture, issues, building, review, retro.",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "license": "MIT"
 }

@@ -91,3 +91,7 @@ The working agreement has to be linked as well, because the skills look for it t
 After that, start with `/setup`. Apart from `research`, no skill starts on its own. They run when called.
 
 The repo also has a plugin manifest, so `claude --plugin-dir /path/to/agile-skills` should work too. The skills are then called `/agile-skills:setup` and so on. That route is little tested.
+
+## License
+
+[MIT](LICENSE)
