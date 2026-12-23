@@ -18,6 +18,8 @@ An issue whose acceptance criteria are missing or unclear is blocked: label it `
 
 **Single source**: the issue is the source of truth for its requirements. In every mode, search the project documents and the other issues for duplicate knowledge: text that restates this issue's requirements. Replace each duplicate with a reference to the issue by id and name. `docs/vision.md` is exempt: leave it exactly as it is.
 
+**Order**: when `docs/setup.md` names a separate place for the order, such as `docs/issues/BACKLOG.md` or a GitHub Project, keep it in step with the tracker. Add each new issue at the end, update a changed title, and take out a closed issue. Moving an issue up or down is the user's decision.
+
 **Approval**: one issue per message, one approval per issue. Show the user the full text of a single issue you are about to create or change, and list beneath it the duplicate replacements and any document deletion that come with it. Their approval covers all of it: write the issue, apply the listed changes, then move to the next issue.
 
 ## Modes

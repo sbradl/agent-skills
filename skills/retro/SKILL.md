@@ -38,7 +38,7 @@ Each member runs this for themselves, on the machine that holds their agent sess
 The user or the whole team, together. Ask the user to pull the latest changes first, so that no pushed card is missing. Then show the board, and record in `meeting.js` what each step brings.
 
 1. **Last actions.** Fetch the open issues labelled `retro`. For each, say what its goal was and what you can see of the result, then ask whether the goal was reached.
-   - Reached: close the issue.
+   - Reached: close the issue, following Order in [`../issues/SKILL.md`](../issues/SKILL.md).
    - Not reached: the user decides whether to keep, change or drop the action.
 
    Done when every action has a decision. With none open, go on.
