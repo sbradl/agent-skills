@@ -16,7 +16,7 @@ Every issue this skill writes has this shape:
 
 An issue whose acceptance criteria are missing or unclear is blocked: label it `needs refinement`, using the tracker's existing label for that where one exists.
 
-**Single source**: the issue is the source of truth for its requirements. In every mode, search the project documents and the other issues for duplicate knowledge: text that restates this issue's requirements. Replace each duplicate with a reference to the issue by id and name. `docs/vision.md` is exempt: leave it exactly as it is.
+**Single source**: the issue is the source of truth for its requirements. In every mode, search the project documents and the other issues for duplicate knowledge: text that restates this issue's requirements. Replace each duplicate with a reference to the issue by id and name. Leave these exactly as they are, since they repeat things on purpose: `docs/vision.md`, `docs/architecture.md`, `CHANGELOG.json` and the retros in `docs/retros/`.
 
 **Order**: when `docs/setup.md` names a separate place for the order, such as `docs/issues/BACKLOG.md` or a GitHub Project, keep it in step with the tracker. Add each new issue at the end, update a changed title, and take out a closed issue. Moving an issue up or down is the user's decision.
 

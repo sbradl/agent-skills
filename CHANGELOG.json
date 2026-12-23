@@ -1,0 +1,40 @@
+{
+  "added": [
+    {
+      "id": "review-code-skill",
+      "en": "Review changed code for readability and architecture with /review-code. You decide on each finding, then the agent fixes it. /build now ends with this review."
+    },
+    {
+      "id": "architecture-skill",
+      "en": "Write down your architecture with /architecture, from existing code or in a system design session with the team."
+    },
+    {
+      "id": "retro-skill",
+      "en": "Hold a retro with /retro. Each team member puts up cards, a board in the browser shows them live, and the actions become issues."
+    },
+    {
+      "id": "build-closing-reminder",
+      "en": "/build reminds you at the end to try the result, and closes the issue when you say so."
+    },
+    {
+      "id": "design-saved-on-issue",
+      "en": "/design saves the finished design as a note on the issue, and /build carries on from it."
+    }
+  ],
+  "changed": [
+    {
+      "id": "design-and-build-follow-architecture",
+      "en": "/design and /build follow your written architecture. It replaces the check against Clean Architecture."
+    }
+  ],
+  "fixed": [
+    {
+      "id": "backlog-order-in-step",
+      "en": "/issues now adds new issues to a separate backlog list or GitHub Project, and keeps the list up to date when it changes an issue."
+    },
+    {
+      "id": "duplicate-cleanup-spares-records",
+      "en": "/issues no longer replaces text in the changelog, the architecture description or saved retros."
+    }
+  ]
+}

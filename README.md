@@ -6,7 +6,7 @@ Skills for Claude Code that keep the decisions with you. You decide what gets bu
 
 Coding agents are eager. Give one a vague request and it will invent the missing requirements, choose a design and carry on with whatever it thinks comes next. What comes out looks finished, but much of it was never decided by anyone.
 
-With these skills the agent asks instead of assuming. It asks one question at a time and keeps its own answer to itself. Advice comes only on request, as options with their pros and cons. Choosing is your job.
+With these skills the agent asks instead of assuming. It asks one question at a time and keeps its own answer to itself. Advice comes only on request, as options with their pros and cons; the few exceptions are named in the skills. Choosing is your job.
 
 The agent still has plenty to do. It reads everything, researches with sources, notices when a document contradicts an issue, sketches UI variants for you to choose from, and writes code test-first without cutting corners.
 
@@ -18,23 +18,23 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
 
 - **`setup`**: Notes how the project works: issue tracker, commits, branching.
   - When: At the start of a project, and again when the way of working changes.
-  - Why: Every other skill needs to know the tracker and the commit rules. Written down once, the agent neither guesses nor asks again in every session. No tracker yet? Issues can also live as Markdown files in the repo.
-  - Writes: `docs/setup.md`
+  - Why: Most skills need to know the tracker and the commit rules. Written down once, the agent neither guesses nor asks again in every session. No tracker yet? Issues can also live as Markdown files in the repo.
+  - Writes: `docs/setup.md`, the branching rules in `CLAUDE.md` or `AGENTS.md`, the tracker when a new one is set up
 - **`vision`**: Captures the product vision, or revises it.
   - When: At the start, and again when the direction changes.
   - Why: Without a written vision nothing says what belongs in the product and what does not. It stays short and holds only the big picture. You talk first, and the agent only asks; feature details that come up along the way become issues instead of bloating the vision.
-  - Writes: `docs/vision.md`
+  - Writes: `docs/vision.md`, `docs/research/`, the tracker
 - **`ddd`**: Leads a group session to find the shared language.
   - When: With the whole group in one room, to talk through how a part of the business works.
   - Why: Two words for one thing, or one word for two things, end up as misunderstandings and confusing code. A session settles the terms with the people who know the business, and the agent then uses them everywhere. It also helps to carry the concepts over into code: for each central one the session notes which building block it could become, such as an entity, a value object or an aggregate, and `build` picks these ideas up. During the session the agent is the scribe: it records in the group's own words and speaks up only when the group contradicts itself. At the end it checks the results against every document and issue in the project.
-  - Writes: `docs/contexts/`
+  - Writes: `docs/contexts/`, other documents that contradict the results, the tracker
 - **`issues`**: Works on the issues in the tracker. It has three operations:
   - Create: turns notes into issues, one per feature or topic. For getting ideas out of notes and documents and into the tracker.
   - Refine: an interview until every acceptance criterion can be checked. For an issue that is not yet clear enough to build.
   - Split: comes in two kinds. Splitting into feature issues shrinks a feature that is too big: parts move out into issues of their own. Splitting into subtasks keeps the feature as it is and breaks it into pieces that can be built one after the other.
   - When: Before building: when there are new notes, when acceptance criteria are unclear, when an issue is too big.
   - Why: An issue is the one place where a requirement lives, with acceptance criteria that tell done from not done. An agent left with unclear criteria fills the gap by inventing, so such an issue stays blocked until it is refined. Each requirement lives in one place only: where a document repeats an issue, the text is replaced by a link to the issue.
-  - Writes: the tracker
+  - Writes: the tracker, documents that repeat an issue
 - **`backlog-review`**: Compares the top of the backlog with the vision. Changes nothing.
   - When: Now and then, to see whether the backlog still fits the vision.
   - Why: Backlogs drift: off-topic features and upkeep crowd out what the vision asks for. The review shows the drift and leaves the decision to you.
@@ -45,20 +45,20 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - Writes: `docs/architecture.md`, the tracker
 - **`design`**: Helps to find the design for an issue. You bring a rough idea, the agent asks questions to find holes and possible improvements, and the session ends with a review. The agent suggests a solution only when asked.
   - When: `build` runs it as its design session. It can also be called on its own, ahead of building.
-  - Why: `build` asks for a design, and a rough idea usually has gaps. Questions find them without taking the design out of your hands. The review checks against SOLID and Clean Architecture and looks for places where a design pattern helps, but it favours simple code, above all while the project is young.
-  - Writes: nothing
+  - Why: `build` asks for a design, and a rough idea usually has gaps. Questions find them without taking the design out of your hands. The review checks against SOLID and your written architecture and looks for places where a design pattern helps, but it favours simple code, above all while the project is young.
+  - Writes: the tracker (the design as a note on the issue)
 - **`build`**: Builds an issue test-first. Starts with a design session that you lead, run by `design`. The agent writes most of the code, but every few red-green cycles you write a test or an implementation yourself. How often is set in `setup` or when calling `build`.
   - When: An issue is ready to be built.
   - Why: The design and the choice of what to test are yours, so nothing is built on a design nobody decided. Going one test at a time keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent then writes the simplest code that makes it pass.
-  - Writes: code
+  - Writes: code, the tracker, git and `CHANGELOG.json` during the code review
 - **`review-code`**: Reviews changed code for a human reader: no surprises, small methods, one level of abstraction, a fit with the architecture. You decide on each finding, then the agent fixes it.
   - When: `build` ends with it. It can also be called on its own, for any change.
   - Why: Code is read far more often than it is written. The review reports only what would mislead a reader or make the next change harder, so the findings stay few. Whether and how something gets fixed is your decision.
-  - Writes: code
+  - Writes: code, git and `CHANGELOG.json` when you let it commit
 - **`commit`**: Conventional commits, one per logical change, plus a changelog for end users.
   - When: The work is done. You review and push.
   - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in.
-  - Writes: git, `CHANGELOG.json`
+  - Writes: git, `CHANGELOG.json`, code when a check fails while committing
 - **`retro`**: Looks back on how you or your team and the agent work together. Keeps what works and ends with a few actions.
   - When: Now and then, for example after a finished feature, or when working together feels rough.
   - Why: Actions from a retro are easily forgotten. Here each one has a reason and a goal you can observe, and lives in the tracker. The next retro starts by checking whether it worked. The agent brings findings too, also from earlier agent sessions if you allow it, but you judge what was good or bad. It works like a retro board, shown as a page in the browser that updates as you go: with `/retro collect` each member puts up cards, their own and some from their agent sessions, and nothing is shared before they approve it. With `/retro hold` the team discusses every card and decides on the actions. It is the only skill that changes the working agreement, which applies to all your projects.
@@ -74,7 +74,7 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
 
 The list follows the usual order of work. A skill is called by name, followed by what it should work on, for example `/issues refine #12`.
 
-The paths are inside the project where the skill runs.
+The paths are inside the project where the skill runs. A skill that creates or changes issues also replaces text in documents that repeats an issue; you approve each change.
 
 ## Using them
 

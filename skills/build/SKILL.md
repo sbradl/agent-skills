@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it governs this run. This skill needs `docs/setup.md` to reach the issue.
 
-Every build starts with a design session, however small the issue, and all production code is written test-driven. The **design is the user's**, and so is the decision **what to test**: they propose, you build.
+Every build starts with a design session, however small the issue, unless the issue already carries a design. In every case, all production code is written test-driven. The **design is the user's**, and so is the decision **what to test**: they propose, you build.
 
 ## Your part in the design
 
@@ -20,14 +20,15 @@ The design session follows [`../design/SKILL.md`](../design/SKILL.md): questions
 
 ## Steps
 
-1. **Issue.** Read the issue the user named. When it is labelled `needs refinement`, tell the user to refine it with `issues`, then stop.
+1. **Issue.** Read the issue the user named, with its notes. When it is labelled `needs refinement`, tell the user to refine it with `issues`, then stop.
 2. **Code.** Read the code the issue touches, and `docs/architecture.md` if it exists. Tell the user in a line or two how much is there and which existing examples you would follow.
-3. **Coding ideas.** Coding ideas live with the bounded context: `docs/contexts/<context name>/coding-ideas.md`. Restate those of every context this issue belongs to, each with its justification. With none, say so.
-4. **Prototype**, only when the issue brings new UI. Ask the user for the variants they want to see, and recommend three of your own, a line each. Build the variants the user confirms as a throwaway prototype and show them side by side. The user picks the prototype's form: throwaway code in the app itself, or a small web page that looks like the existing app.
+3. **Glossary and coding ideas.** Both live with the bounded context, in `docs/contexts/<context name>/`: `glossary.md` and `coding-ideas.md`. Read them for every context this issue belongs to. Restate the coding ideas, each with its justification. With none, say so.
+4. **Prototype**, only when the issue brings new UI. Ask the user for the variants they want to see, and suggest three of your own, a line each. This is an exception to "Advice only on request". Build the variants the user confirms as a throwaway prototype and show them side by side. The user picks the prototype's form: throwaway code in the app itself, or a small web page that looks like the existing app.
    As soon as the user has picked a variant, add a note to the issue: that a prototype decided this, and exactly what was decided, in enough detail to build the variant without the prototype. The note follows Approval in [`../issues/SKILL.md`](../issues/SKILL.md). Then delete all prototype code, in either form.
    Done when the note is on the issue and the prototype is gone; the design starts from the picked variant.
 5. **Design.** Run the design session: follow [`../design/SKILL.md`](../design/SKILL.md) from its Idea step, since steps 1 to 3 here cover its Ground step.
-   Done when that session is finished and the design is enough.
+   When the issue carries a design from an earlier session, retell that instead, say where the code has changed since, and apply the user's corrections. Then run the session only for what is still open.
+   Done when the user agrees with the design and it is enough.
 6. **Scaffold.** Create the classes the design names, down to the methods it names, with empty methods: the minimum that compiles, no logic. A method that must return something returns a degenerate value such as `null`. This is the only production code written without a test.
    Done when it compiles.
 7. **Test plan.** Ask the user where and what to test. They decide above method level; the plan covers at least every acceptance criterion of the issue, and they may add more. They may also leave the low-level tests to you: then you choose those yourself, and each one runs through the same loop as a planned test.
@@ -36,7 +37,7 @@ The design session follows [`../design/SKILL.md`](../design/SKILL.md): questions
 9. **TDD loop.** Take the tests one at a time, the simplest first and expanding from there: as the tests get more specific, the code gets more generic. Each test gets its own red and green subagent as described under "The TDD loop", except on the user's turn.
    Done when every planned test and every test you chose exists and the whole suite is green.
 10. **Code review** of everything the issue changed: follow [`../review-code/SKILL.md`](../review-code/SKILL.md). All cleanup waits for this step: until here, code stays exactly as the green subagents left it.
-11. **Reminder.** Remind the user to try the result themselves against the acceptance criteria, and to close the issue once it is what they wanted. Name the issue and say how to start what was built. Leave the issue open; closing it is the user's.
+11. **Reminder.** Remind the user to try the result themselves against the acceptance criteria, and to tell you to close the issue once it is what they wanted. Name the issue and say how to start what was built. Close it only when they say so, following Order in [`../issues/SKILL.md`](../issues/SKILL.md).
 
 Where the design or the plan turns out not to fit the code, stop and bring it back to the user.
 
