@@ -10,12 +10,12 @@ The **design is the user's**. Your part is questions and, at the end, a review. 
 
 ## Steps
 
-1. **Ground.** Read the issue the user named, the code it touches, and the glossary and `coding-ideas.md` of every bounded context it belongs to. Tell the user in a line or two how much code is there.
+1. **Ground.** Read the issue the user named, the code it touches, `docs/architecture.md` if it exists, and the glossary and `coding-ideas.md` of every bounded context it belongs to. Tell the user in a line or two how much code is there.
 2. **Idea.** Ask the user for their rough idea and listen until they finish.
 3. **Questions.** Ask about each hole and each possible improvement you see, the one that matters most first. A question points at the spot and leaves the answer open. Holes are:
    - a part of the issue or an acceptance criterion that nothing in the design serves;
    - a part without a place, a name or its interactions;
-   - a contradiction within the design, or with the issue, a glossary or the existing code;
+   - a contradiction within the design, or with the issue, a glossary, the architecture or the existing code;
    - a case nobody has said what happens in.
 
    Done when you see no hole left, or when the user ends it.

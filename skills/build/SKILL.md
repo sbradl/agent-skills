@@ -21,7 +21,7 @@ The design session follows [`../design/SKILL.md`](../design/SKILL.md): questions
 ## Steps
 
 1. **Issue.** Read the issue the user named. When it is labelled `needs refinement`, tell the user to refine it with `issues`, then stop.
-2. **Code.** Read the code the issue touches. Tell the user in a line or two how much is there and which existing examples you would follow.
+2. **Code.** Read the code the issue touches, and `docs/architecture.md` if it exists. Tell the user in a line or two how much is there and which existing examples you would follow.
 3. **Coding ideas.** Coding ideas live with the bounded context: `docs/contexts/<context name>/coding-ideas.md`. Restate those of every context this issue belongs to, each with its justification. With none, say so.
 4. **Prototype**, only when the issue brings new UI. Ask the user for the variants they want to see, and recommend three of your own, a line each. Build the variants the user confirms as a throwaway prototype and show them side by side. The user picks the prototype's form: throwaway code in the app itself, or a small web page that looks like the existing app.
    As soon as the user has picked a variant, add a note to the issue: that a prototype decided this, and exactly what was decided, in enough detail to build the variant without the prototype. The note follows Approval in [`../issues/SKILL.md`](../issues/SKILL.md). Then delete all prototype code, in either form.

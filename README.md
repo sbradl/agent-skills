@@ -39,6 +39,10 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - When: Now and then, to see whether the backlog still fits the vision.
   - Why: Backlogs drift: off-topic features and upkeep crowd out what the vision asks for. The review shows the drift and leaves the decision to you.
   - Writes: nothing
+- **`architecture`**: Writes down the architecture: a diagram of the parts and why they exist, where their code lives, what may depend on what, and the decisions with their reasons.
+  - When: Once in an existing project, or before building a new one. Again when the architecture changes.
+  - Why: Code shows what was built, but rarely why. With the reasons written down, a newcomer finds their way, and `review-code` can tell when new code breaks the architecture. In an existing project the agent reads the code, asks you for the reasons and lists the places that break the structure; you decide on each. A new project gets a session with the whole team instead, run like a system design interview. In both cases the agent does the maths on the expected load and says where the architecture is too much or too little for it.
+  - Writes: `docs/architecture.md`, the tracker
 - **`design`**: Helps to find the design for an issue. You bring a rough idea, the agent asks questions to find holes and possible improvements, and the session ends with a review. The agent suggests a solution only when asked.
   - When: `build` runs it as its design session. It can also be called on its own, ahead of building.
   - Why: `build` asks for a design, and a rough idea usually has gaps. Questions find them without taking the design out of your hands. The review checks against SOLID and Clean Architecture and looks for places where a design pattern helps, but it favours simple code, above all while the project is young.
@@ -68,7 +72,7 @@ The list follows the usual order of work. A skill is called by name, followed by
 
 The paths are inside the project where the skill runs.
 
-Still missing: `architecture`, which writes down the architecture that `review-code` checks against, and `retro`.
+Still missing: `retro`.
 
 ## Using them
 

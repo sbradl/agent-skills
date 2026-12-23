@@ -51,5 +51,6 @@ Credentials stay with the user's tools; the config names the tool, never a secre
 7. **What next.** Only on a first run, when step 1 found no config: close with a few lines on where to go from here, each skill with its purpose.
    - `/vision` captures the product vision. It makes clear what belongs in the product and what does not.
    - `/ddd` brings the whole group together to agree on a shared language, which the issues and the code then use.
+   - `/architecture` writes down the parts of the system and the reasons behind them. In a new project it leads the team through a system design session.
    - `/issues` turns your notes into issues that are clear enough to build.
    - `/help-me` is there whenever you are unsure what to do next, also in the middle of another skill. It asks a few questions, then lays out your options.
