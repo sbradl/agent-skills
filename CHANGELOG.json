@@ -33,6 +33,10 @@
     {
       "id": "design-is-a-rough-sketch",
       "en": "/design ends with a rough sketch. The details emerge while building."
+    },
+    {
+      "id": "build-commits-every-cycle",
+      "en": "/build commits after every test cycle and once more at the end, so no finished work is left uncommitted."
     }
   ],
   "fixed": [
@@ -47,6 +51,10 @@
     {
       "id": "build-reads-glossary",
       "en": "/build reads the glossary before it starts, so design, tests and code use your terms."
+    },
+    {
+      "id": "build-briefs-agents-with-rules",
+      "en": "/build gives the agents that write tests and code your glossary and architecture."
     }
   ]
 }

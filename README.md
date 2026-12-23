@@ -50,7 +50,7 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
 - **`build`**: Builds an issue test-first. Starts with a design session that you lead, run by `design`. The agent writes most of the code, but every few red-green cycles you write a test or an implementation yourself. How often is set in `setup` or when calling `build`.
   - When: An issue is ready to be built.
   - Why: The sketch and the choice of what to test are yours, so nothing is built on a design nobody decided. It follows [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) by Kent Beck: a list of tests that grows as new cases turn up, then one test at a time, which keeps the agent from writing more than was asked for. Each test must first fail on its own check. A fresh agent then writes the simplest code that makes it pass, and another one cleans up. That is where the inside of the code gets its design.
-  - Writes: code, the tracker, git and `CHANGELOG.json` during the code review
+  - Writes: code, the tracker, git after every cycle, `CHANGELOG.json` at the end
 - **`review-code`**: Reviews changed code for a human reader: no surprises, small methods, one level of abstraction, a fit with the architecture. You decide on each finding, then the agent fixes it.
   - When: `build` ends with it. It can also be called on its own, for any change.
   - Why: Code is read far more often than it is written. The review reports only what would mislead a reader or make the next change harder, so the findings stay few. Whether and how something gets fixed is your decision.
