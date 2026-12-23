@@ -43,6 +43,10 @@
     {
       "id": "duplicate-cleanup-spares-records",
       "en": "/issues no longer replaces text in the changelog, the architecture description or saved retros."
+    },
+    {
+      "id": "build-reads-glossary",
+      "en": "/build reads the glossary before it starts, so design, tests and code use your terms."
     }
   ]
 }
