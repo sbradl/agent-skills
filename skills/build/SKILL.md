@@ -35,7 +35,7 @@ The design session follows [`../design/SKILL.md`](../design/SKILL.md): questions
    Done when every acceptance criterion has a test and every finding has a decision.
 9. **TDD loop.** Take the tests one at a time, the simplest first and expanding from there: as the tests get more specific, the code gets more generic. Each test gets its own red and green subagent as described under "The TDD loop", except on the user's turn.
    Done when every planned test and every test you chose exists and the whole suite is green.
-10. **Code review** of everything the issue changed. All cleanup waits for this step: until here, code stays exactly as the green subagents left it.
+10. **Code review** of everything the issue changed: follow [`../review-code/SKILL.md`](../review-code/SKILL.md). All cleanup waits for this step: until here, code stays exactly as the green subagents left it.
 
 Where the design or the plan turns out not to fit the code, stop and bring it back to the user.
 

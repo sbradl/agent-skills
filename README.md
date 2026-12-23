@@ -47,6 +47,10 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - When: An issue is ready to be built.
   - Why: The design and the choice of what to test are yours, so nothing is built on a design nobody decided. Going one test at a time keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent then writes the simplest code that makes it pass.
   - Writes: code
+- **`review-code`**: Reviews changed code for a human reader: no surprises, small methods, one level of abstraction, a fit with the architecture. You decide on each finding, then the agent fixes it.
+  - When: `build` ends with it. It can also be called on its own, for any change.
+  - Why: Code is read far more often than it is written. The review reports only what would mislead a reader or make the next change harder, so the findings stay few. Whether and how something gets fixed is your decision.
+  - Writes: code
 - **`commit`**: Conventional commits, one per logical change, plus a changelog for end users.
   - When: The work is done. You review and push.
   - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in.
@@ -64,7 +68,7 @@ The list follows the usual order of work. A skill is called by name, followed by
 
 The paths are inside the project where the skill runs.
 
-Still missing: code review (`build` ends with one but has nothing to call yet) and `retro`.
+Still missing: `architecture`, which writes down the architecture that `review-code` checks against, and `retro`.
 
 ## Using them
 
