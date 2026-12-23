@@ -59,6 +59,10 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - When: The work is done. You review and push.
   - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in.
   - Writes: git, `CHANGELOG.json`
+- **`retro`**: Looks back on how you or your team and the agent work together. Keeps what works and ends with a few actions.
+  - When: Now and then, for example after a finished feature, or when working together feels rough.
+  - Why: Actions from a retro are easily forgotten. Here each one has a reason and a goal you can observe, and lives in the tracker. The next retro starts by checking whether it worked. The agent brings findings too, also from earlier agent sessions if you allow it, but you judge what was good or bad. It works like a retro board, shown as a page in the browser that updates as you go: with `/retro collect` each member puts up cards, their own and some from their agent sessions, and nothing is shared before they approve it. With `/retro hold` the team discusses every card and decides on the actions. It is the only skill that changes the working agreement, which applies to all your projects.
+  - Writes: `docs/retros/`, the tracker, the working agreement
 - **`research`**: Looks into a question and writes a note with sources.
   - When: Any time a question needs sources.
   - Why: An agent answering from memory may be wrong or out of date. A note built on first-hand sources can be checked and used again. Besides the findings, each note recommends up to three short reads, about 15 minutes each, so you can get into the topic yourself.
@@ -71,8 +75,6 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
 The list follows the usual order of work. A skill is called by name, followed by what it should work on, for example `/issues refine #12`.
 
 The paths are inside the project where the skill runs.
-
-Still missing: `retro`.
 
 ## Using them
 

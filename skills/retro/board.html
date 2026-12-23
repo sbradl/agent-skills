@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro board</title>
+<!-- Template only: all content comes from the data files described in BOARD.md. -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#fafbfb, #111415);
+    --card: light-dark(#ffffff, #1a1e20);
+    --group: light-dark(#f0f3f3, #161a1b);
+    --line: light-dark(#e1e6e6, #2a3032);
+    --ink: light-dark(#161b1c, #e8ecec);
+    --soft: light-dark(#5d696b, #98a4a6);
+    --well: light-dark(#1f8a5b, #55c390);
+    --notwell: light-dark(#c4512d, #ee8a68);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 84rem; padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--page); color: var(--ink); font: 1.0625rem/1.5 system-ui, sans-serif; }
+  header { margin-bottom: 3rem; }
+  h1 { margin: 0; font-size: 2rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  h2 { margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 600; }
+  h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+  p { margin: 0; overflow-wrap: anywhere; }
+  .soft { margin-top: .35rem; color: var(--soft); font-size: .875rem; }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem 2.5rem; align-items: start; }
+  .lane + .lanes, .lanes + .lanes { margin-top: 3rem; }
+  .well { --tone: var(--well); }
+  .notwell { --tone: var(--notwell); }
+  .well h2::before, .notwell h2::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .6rem; border-radius: 50%; background: var(--tone); }
+  .stack { display: grid; gap: .75rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.15rem; }
+  .group { background: var(--group); border-radius: 1rem; padding: 1rem; }
+  .group h3 { margin: 0 .15rem .75rem; }
+  .current { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .outcome { display: grid; gap: .25rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+  .group > .outcome { margin-inline: .15rem; border: 0; padding-top: 0; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; font-size: .9375rem; }
+  h3 + dl { margin-top: .5rem; }
+  dt { color: var(--soft); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Retro board</h1><p id="members" class="soft" role="status">Waiting for the first cards</p></header>
+<main id="board"></main>
+<script>
+const LANES = [['well', 'Went well'], ['notwell', 'Did not go well']];
+const INDEX = 'files.js';
+const contents = {};
+let shown = '', shownCurrent;
+
+// Every data file calls this. Scripts load from file:// without a server; fetch does not.
+function retro(content) { contents[document.currentScript.dataset.file] = content; }
+
+function load(file) {
+  return new Promise(done => {
+    const script = document.createElement('script');
+    script.dataset.file = file;
+    script.src = file + '?' + Date.now();
+    script.onload = script.onerror = () => { script.remove(); done(); };
+    document.head.append(script);
+  });
+}
+
+function el(tag, className, ...children) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...children.filter(child => child != null));
+  return node;
+}
+
+function outcomeOf(id, meeting) {
+  const outcome = meeting.outcomes?.[id];
+  if (!outcome) return null;
+  return el('div', 'outcome', detailList([['Good', outcome.good], ['Not good', outcome.bad]]));
+}
+
+function mark(node, id, meeting) {
+  if (meeting.current === id) {
+    node.classList.add('current');
+    node.setAttribute('aria-current', 'true');
+  }
+  return node;
+}
+
+function cardNode(card, meeting) {
+  const origin = card.member + (card.fromSession ? ', from an agent session' : '');
+  return mark(el('article', 'card', el('p', '', card.text), el('p', 'soft', origin), outcomeOf(card.id, meeting)), card.id, meeting);
+}
+
+function groupNode(group, cards, meeting) {
+  const members = cards.filter(card => group.cards.includes(card.id));
+  return mark(el('section', 'group', el('h3', '', group.title),
+    el('div', 'stack', ...members.map(card => cardNode(card, meeting))), outcomeOf(group.id, meeting)), group.id, meeting);
+}
+
+function laneNode([lane, title], cards, meeting) {
+  const groups = meeting.groups ?? [];
+  const grouped = new Set(groups.flatMap(group => group.cards));
+  return el('section', `lane ${lane}`, el('h2', '', title), el('div', 'stack',
+    ...groups.filter(group => group.lane === lane).map(group => groupNode(group, cards, meeting)),
+    ...cards.filter(card => card.lane === lane && !grouped.has(card.id)).map(card => cardNode(card, meeting))));
+}
+
+function detailList(details) {
+  return el('dl', '', ...details.filter(([, text]) => text)
+    .flatMap(([label, text]) => [el('dt', '', label), el('dd', '', text)]));
+}
+
+function detailsNode(title, details) {
+  return el('article', 'card', el('h3', '', title), detailList(details));
+}
+
+function resultLane(title, nodes) {
+  return nodes.length ? el('section', 'lane', el('h2', '', title), el('div', 'stack', ...nodes)) : null;
+}
+
+function render() {
+  const index = contents[INDEX] ?? { files: [] };
+  const files = index.files.map(file => contents[file]).filter(Boolean);
+  const meeting = files.find(file => file.meeting)?.meeting ?? {};
+  const members = files.filter(file => file.member);
+  const state = JSON.stringify([index, files]);
+  if (state === shown) return;
+  shown = state;
+
+  const cards = members.flatMap(file => file.cards.map(card => ({ ...card, member: file.member })));
+  document.title = document.getElementById('title').textContent = index.title ?? 'Retro board';
+  document.getElementById('members').textContent = members.length
+    ? `Cards from ${members.map(file => file.member).join(', ')}` : 'Waiting for the first cards';
+  document.getElementById('board').replaceChildren(...[
+    resultLane('Last actions', (meeting.lastActions ?? []).map(action =>
+      detailsNode(action.what, [['Goal', action.goal], ['Result', action.result]]))),
+    el('div', 'lanes', ...LANES.map(lane => laneNode(lane, cards, meeting))),
+    el('div', 'lanes', ...[
+      resultLane('Keep doing', (meeting.keep ?? []).map(text => el('article', 'card', el('p', '', text)))),
+      resultLane('Actions', (meeting.actions ?? []).map(action =>
+        detailsNode(action.what, [['Why', action.why], ['Goal', action.goal], ['Issue', action.issue]]))),
+    ].filter(Boolean)),
+  ].filter(Boolean));
+
+  if (meeting.current !== shownCurrent) {
+    shownCurrent = meeting.current;
+    document.querySelector('.current')?.scrollIntoView({ block: 'center' });
+  }
+}
+
+async function refresh() {
+  await load(INDEX);
+  await Promise.all((contents[INDEX]?.files ?? []).map(load));
+  render();
+  setTimeout(refresh, 2000);
+}
+refresh();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ This is a **read-only** review: it reports in the conversation and leaves the tr
 1. Read the vision, then fetch the top 20 open issues in priority order, through the access and Order recorded in `docs/setup.md`.
 2. Sort every one of those issues into exactly one group:
    - **Towards the vision**: serves a named section of the vision.
-   - **Upkeep**: bugs and technical tasks.
+   - **Upkeep**: bugs, technical tasks and actions from a retro.
    - **Off-vision**: a feature that serves no section.
    - **Excluded**: falls inside "What it won't be".
 3. Report in the shape below, then stop.
