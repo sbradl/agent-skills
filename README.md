@@ -1,6 +1,6 @@
 # agile-skills
 
-Skills for Claude Code that keep the decisions with you. You decide what gets built, in which order, how it is designed and when it is done. The agent estimates, points out risks and does the building.
+Skills for Claude Code that keep the decisions with you. You decide what gets built, in which order, how it is designed and when it is done. The agent points out risks and does the building.
 
 ## Why
 

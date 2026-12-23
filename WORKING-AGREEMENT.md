@@ -5,7 +5,7 @@ Every skill in this repo runs under these rules. `retro` is the only skill that 
 ## Who decides
 
 - The user owns vision, scope, priority and acceptance, and every decision a skill hands to them.
-- You own estimates, risks, and the building.
+- You own risks and the building.
 
 ## Rules
 
