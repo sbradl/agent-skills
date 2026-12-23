@@ -51,10 +51,10 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - When: An issue is ready to be built.
   - Why: The sketch and the choice of what to test are yours, so nothing is built on a design nobody decided. It follows [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) by Kent Beck: a list of tests that grows as new cases turn up, then one test at a time, which keeps the agent from writing more than was asked for. Each test must first fail on its own check, and a fresh agent checks that it really proves what its name says. Another one then writes the simplest code that makes it pass, and another one cleans up. That is where the inside of the code gets its design.
   - Writes: code, the tracker, git after every cycle, `CHANGELOG.json` at the end
-- **`review-code`**: Reviews changed code for a human reader: no surprises, small methods, one level of abstraction, a fit with the architecture. You decide on each finding, then the agent fixes it.
+- **`review-code`**: Guides you through reviewing changed code. First an overview, then one piece at a time, with before and after, what was done and why. After each piece you give your opinion or say "continue"; then the agent names what you missed.
   - When: `build` ends with it. It can also be called on its own, for any change.
-  - Why: Code is read far more often than it is written. The review reports only what would mislead a reader or make the next change harder, so the findings stay few. Whether and how something gets fixed is your decision.
-  - Writes: code, git and `CHANGELOG.json` when you let it commit
+  - Why: Code is read far more often than it is written. A raw diff comes in file order and does not say why, so here the pieces come in an order that makes sense, small enough to judge one by one. You speak first, which keeps the judgement yours. The agent checks for no surprises, small methods, one level of abstraction and a fit with the architecture, and reports only what matters. You decide what gets fixed. A small fix is made right away and the piece shown again; after a big one the review restarts with the pieces that changed.
+  - Writes: code, git and `CHANGELOG.json` when something gets fixed or you let it commit
 - **`commit`**: Conventional commits, one per logical change, plus a changelog for end users. Also shows the changelog as Markdown and makes releases, with `/commit release`.
   - When: The work is done. You review and push.
   - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in. The version of each entry comes from the git tags, so a release needs no extra bookkeeping.

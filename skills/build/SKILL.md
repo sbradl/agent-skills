@@ -34,7 +34,7 @@ The design session follows [`../design/SKILL.md`](../design/SKILL.md): questions
    Done when every acceptance criterion has a test and every finding has a decision.
 8. **TDD loop.** When there are uncommitted changes from before this build, ask the user what should happen with them first, so that they stay out of its commits. Then pick one test from the list, usually the smallest step from what already works, and take it through "The TDD loop". Only then pick the next, and turn no other item into a test before that. Mark each finished test off the list and commit the cycle.
    Done when the list is empty, the whole suite is green and every cycle is committed.
-9. **Code review** of everything the issue changed: follow [`../review-code/SKILL.md`](../review-code/SKILL.md). Refactoring has kept the single steps clean; the review looks at the whole.
+9. **Code review** of everything the issue changed: follow [`../review-code/SKILL.md`](../review-code/SKILL.md). Refactoring has kept the single steps clean; here the user goes through the whole, piece by piece.
 10. **Last commit.** Commit what the review changed, together with the changelog entries for the whole issue: follow [`../commit/SKILL.md`](../commit/SKILL.md). Do this also when the review found nothing.
    Done when nothing from this build is left uncommitted.
 11. **Reminder.** Remind the user to try the result themselves against the acceptance criteria, and to tell you to close the issue once it is what they wanted. Name the issue and say how to start what was built. Close it only when they say so, following Order in [`../issues/SKILL.md`](../issues/SKILL.md).

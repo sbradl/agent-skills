@@ -2,7 +2,7 @@
   "added": [
     {
       "id": "review-code-skill",
-      "en": "Review changed code for readability and architecture with /review-code. You decide on each finding, then the agent fixes it. /build now ends with this review."
+      "en": "Review changed code with /review-code. It gives an overview, then shows one piece at a time with before, after and why. You give your opinion first, then the agent names what you missed and fixes what you decide. /build now ends with this review."
     },
     {
       "id": "architecture-skill",

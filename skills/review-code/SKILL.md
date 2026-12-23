@@ -1,27 +1,54 @@
 ---
 name: review-code
-description: Review changed code for readability and fit with the architecture; the user decides on each finding, then the agent fixes it.
+description: "Guide the user through reviewing changed code: an overview first, then one piece at a time with before, after and why. The user judges each piece, then the agent adds what they missed and fixes what they decide."
 disable-model-invocation: true
 ---
 
 Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it governs this run.
 
-The measure is a **human reader**: someone who opens this code for the first time and finds no surprises in it. The **decisions are the user's**: whether a finding gets fixed, and how. Offer a solution only when the user explicitly asks for one; then give the working agreement's options table.
+The **review is the user's**. You show the change and explain it, and the user judges it. The user speaks first on every piece; only then name the findings they did not mention. The **decisions are the user's** too: whether something gets fixed, and how. Offer a solution only when the user explicitly asks for one; then give the working agreement's options table.
+
+The measure is a **human reader**: someone who opens this code for the first time and finds no surprises in it.
 
 ## Steps
 
-1. **Scope.** Take it from the invocation or from the skill that sent you here. With neither, take the uncommitted changes; with none of those, the commits of the current branch that the main branch lacks. Tell the user the scope in a line. Report only what these changes brought in or made worse.
-2. **Ground.** Read the changed code and its tests, the code around them, `docs/architecture.md`, and the glossary of every bounded context concerned. Run the test suite.
+1. **Scope.** Take it from the invocation or from the skill that sent you here. With neither, take the uncommitted changes, new files included; with none of those, the commits of the current branch that the main branch lacks. With nothing to review, say so and stop.
+2. **Ground.** Read the whole diff with its tests, the code around it, `docs/architecture.md`, and the glossary of every bounded context concerned. Read what tells the reason for the change: the conversation, the commit messages, the issue. Run the test suite.
    Done when the suite is green. When it is red, show the output and stop.
-3. **Review** the changes against "What good code looks like" and "What good tests look like". Then drop every finding that fails "What is worth reporting".
-4. **Overview.** List the findings, a line each, the one that matters most first. With none, say so and stop.
-   When `docs/architecture.md` is missing, say that the architecture was not reviewed, and that the user can run `architecture` and review again if they want it.
-5. **Decisions.** Take the findings one per message, in that order. Name the place, what a reader stumbles over there, and what it costs to leave it. Then ask what should happen with it.
-   Done when every finding has a decision.
-6. **Separate commit.** Cleanup gets a commit of its own. When there is something to fix and the reviewed work is not committed yet, offer to commit it first; on a yes, follow [`../commit/SKILL.md`](../commit/SKILL.md).
-7. **Fix** the findings one at a time, exactly as decided, and run the tests after each. A fix leaves the behaviour as it is. Where a decision does change behaviour, write a test for it first and see it fail.
-   Done when every decided fix is in and the whole suite is green.
-8. **Report** what was fixed and what stays by the user's decision.
+3. **Pieces.** Cut the diff into pieces. A piece is one idea that fits on a screen, even when it spans several files. Tests go with the code they prove. The same mechanical edit in many places, such as a rename, is one piece, as are generated files. Order the pieces so that each builds on the ones before.
+   Done when every changed line belongs to exactly one piece.
+4. **Findings.** Review the changes against "What good code looks like" and "What good tests look like", and look for mistakes and risks to data. Report only what these changes brought in or made worse, and drop every finding that fails "What is worth reporting". Keep the rest to yourself for now, each with its piece.
+5. **Overview.** Tell the user the scope, what the change does as a whole and why, which parts of the project it touches, and the numbered list of pieces, a line each. Do not mention the findings or their number. Then wait.
+   When `docs/architecture.md` is missing, say that the architecture is not reviewed, and that the user can run `architecture` and review again if they want it.
+6. **Walk.** Show one piece per message, in the shape below, then wait for the user:
+   - A question: answer it and stay on this piece.
+   - An opinion, or "continue": name your findings on this piece that the user did not mention, one per message. Name the place, what a reader stumbles over there or what goes wrong, and what it costs to leave it. Then ask what should happen with it. With no findings, add nothing.
+   - Something to fix, from the user or from a finding: the user decides whether it is **small** or **big**. Ask when they did not say. Then follow "Fixing".
+   - Nothing left to settle on this piece: show the next one.
+   - The user can also skip ahead, go back, or end the walk early.
+
+   After the last piece, take the findings that belong to no single piece in the same way.
+   Done when every piece has been shown and every finding has a decision, or when the user ends it.
+7. **Commit the fixes** apart from the reviewed change: follow [`../commit/SKILL.md`](../commit/SKILL.md). Skip this step without fixes, or when `build` sent you here: its last commit covers them.
+8. **Report** what was fixed, what stays by the user's decision, and any pieces not shown together with their findings.
+
+## Fixing
+
+Before the first fix, when the reviewed change is not committed yet, offer to commit it, so that the fixes can get a commit of their own. On a yes, follow [`../commit/SKILL.md`](../commit/SKILL.md).
+
+Fix exactly what the user decided, and run the tests after each fix. A fix leaves the behaviour as it is. Where a decision does change behaviour, write a test for it first and see it fail.
+
+- **Small**: fix it right away, then show the same piece again with its new before and after, and wait again.
+- **Big**: stop the walk and fix it. Then restart from step 2, on the whole change with its fixes. The new overview says what the fix changed. Walk only the pieces that changed since the user saw them, and those they have not seen yet. Decisions already made still stand.
+
+## The shape of a piece
+
+- **Heading**: its number out of the total, and its name, such as "3 of 8: Reject expired tokens".
+- **Place**: each file with its line number.
+- **Before** and **After**: two code blocks, copied from the real code, with enough lines around the change to understand it. For new code, write "new" instead of Before; for deleted code, "removed" instead of After. Shorten long or repeated code, and say what you left out.
+  Before is always the code as it was before the reviewed change, and After the code as it is now, fixes included.
+- **What**: what the change does, in a few sentences.
+- **Why**: the reason, and where it comes from. When no source gives a reason, say that it is your guess.
 
 ## What good code looks like
 
@@ -49,4 +76,4 @@ The rules for production code hold for tests too. In addition:
 
 ## What is worth reporting
 
-A few findings that matter beat a complete list. Report a finding only when you can say how it would mislead a reader or make the next change harder. Leave out matters of taste and anything a formatter or linter handles. Report the same problem in several places as one finding.
+A few findings that matter beat a complete list. Report a finding only when you can say what goes wrong because of it, how it would mislead a reader, or how it makes the next change harder. Leave out matters of taste and anything a formatter or linter handles. Report the same problem in several places as one finding.
