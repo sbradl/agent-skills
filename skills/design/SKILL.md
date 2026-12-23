@@ -1,6 +1,6 @@
 ---
 name: design
-description: Find the design for an issue: the user brings a rough idea, questions expose its holes, and a review closes the session.
+description: "Find the design for an issue: the user brings a rough idea, questions expose its holes, and a review closes the session."
 disable-model-invocation: true
 ---
 

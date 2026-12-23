@@ -1,6 +1,6 @@
 ---
 name: help-me
-description: Lay out what could be done next, at any point and during any other skill: guiding questions first, then options with pros and cons.
+description: "Lay out what could be done next, at any point and during any other skill: guiding questions first, then options with pros and cons."
 disable-model-invocation: true
 ---
 
