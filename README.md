@@ -16,6 +16,15 @@ Two habits run through all the skills. The project has one vocabulary, kept in a
 
 The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Every skill reads it before doing anything else.
 
+### Why not let it run for hours?
+
+- **Wrong turns stay cheap.** An agent that guesses wrong early builds everything else on that guess. When you are there, you correct it after one step instead of after a hundred.
+- **You can really review it.** Hours of agent work arrive as one huge change, and huge changes get skimmed. Small pieces get read.
+- **You still know your code.** You have to maintain it, explain it and decide what comes next. That is hard with code you first see when it is finished.
+- **Your coding skills stay active.** Skills you do not use fade. Here you design, choose the tests, judge the code and, every few cycles in `build`, write some of it yourself.
+
+The price is your time and attention. Long unsupervised runs can work well where the task is clear and a machine can check the result, such as a large mechanical migration. These skills are for the other kind of work, where the decisions are the hard part.
+
 ## The skills
 
 - **`setup`**: Notes how the project works: issue tracker, commits, branching.
