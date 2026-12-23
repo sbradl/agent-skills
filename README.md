@@ -2,6 +2,8 @@
 
 Skills for Claude Code that keep the decisions with you. You decide what gets built, in which order, how it is designed and when it is done. The agent points out risks and does the building.
 
+**These skills are not meant for letting agents run unsupervised for hours.** They stop often, to ask you, to show you something or to wait for your decision. Expect to be there while the agent works. If you want to hand over a task and come back to a finished result, this is the wrong set of skills.
+
 ## Why
 
 Coding agents are eager. Give one a vague request and it will invent the missing requirements, choose a design and carry on with whatever it thinks comes next. What comes out looks finished, but much of it was never decided by anyone.
