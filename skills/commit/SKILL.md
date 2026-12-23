@@ -1,12 +1,14 @@
 ---
 name: commit
-description: Commit the changes as conventional commits, one per logical change, and keep the end-user changelog.
+description: Commit the changes as conventional commits, one per logical change, and keep the end-user changelog. Also shows the changelog and makes a release.
 disable-model-invocation: true
 ---
 
 Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it governs this run. This skill needs the Commits section of `docs/setup.md`.
 
-Commit straight away, without asking for approval; the user reviews before pushing. Pushing stays with the user.
+Commit straight away, without asking for approval; the user reviews before pushing. Pushing stays with the user; only "Release" offers it.
+
+When the user asks for a release, follow "Release" instead of the steps. When they ask to see the changelog or the notes of a release, run the script under "Show it".
 
 ## Steps
 
@@ -28,7 +30,7 @@ Conventional Commits: `<type>(<scope>): <summary>`.
 
 ## The changelog
 
-`CHANGELOG.json` in the project's top folder, for end users, in the style of Keep a Changelog. It holds entries only; versions are worked out when it is rendered.
+`CHANGELOG.json` in the project's top folder, for end users, in the style of Keep a Changelog. It holds entries only. The versions come from the git tags when it is rendered.
 
 ```json
 {
@@ -48,3 +50,24 @@ Conventional Commits: `<type>(<scope>): <summary>`.
 - **Wording**: for end users, describing the visible effect. A breaking entry says what the end user must do now; a deprecated entry names the replacement.
 - **Languages**: every entry carries every language listed under `Changelog languages` in `docs/setup.md`.
 - **`id`**: a kebab-case name, unique in the file and fixed once written; rendering uses it to find the release an entry first appeared in.
+
+### Show it
+
+[`render.sh`](render.sh) prints the changelog as Markdown, newest release first. Run it inside the project; it needs `jq`.
+
+- `sh <this skill's folder>/render.sh -l de`: the whole changelog in one language; without `-l` in English.
+- `-r v1.2.0`: only the notes of that release. `-r upcoming`: only what is not released yet.
+
+## Release
+
+A release is a version tag such as `v1.2.0`. The changelog needs no change for it.
+
+1. **Ready.** Check that everything is committed, that the current branch is the one the project releases from, and that it is not behind its remote. When something is missing, say what, then stop.
+2. **Notes.** Show the last release tag and the notes from `-r upcoming`. When there are none, say so and ask whether to release anyway.
+3. **Version.** Ask for the version, unless the user already named it. It must be newer than the last one.
+4. **The project's own way.** When the project has a release task or script, or describes how it releases, follow that instead of step 5, with the user's yes first.
+5. **Tag.** Where the project keeps its version in a file, such as `package.json` or `Cargo.toml`, name that file. Ask whether to make the release and push it: the version commit where there is one, the tag, the branch. On a yes, commit the version as `chore(release): <version>`, tag with `git tag -a <version> -m <version>`, and push branch and tag together with `git push --atomic origin <branch> <version>`.
+   Done when the tag is on the remote, or when the user said no and nothing has changed.
+6. **Report.** Show the version and its notes from `-r <version>`.
+
+When the project's CI should write the release notes, it cannot reach this skill: offer to copy `render.sh` into the project.

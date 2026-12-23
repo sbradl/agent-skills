@@ -55,10 +55,10 @@ The rules are written down in the [working agreement](WORKING-AGREEMENT.md). Eve
   - When: `build` ends with it. It can also be called on its own, for any change.
   - Why: Code is read far more often than it is written. The review reports only what would mislead a reader or make the next change harder, so the findings stay few. Whether and how something gets fixed is your decision.
   - Writes: code, git and `CHANGELOG.json` when you let it commit
-- **`commit`**: Conventional commits, one per logical change, plus a changelog for end users.
+- **`commit`**: Conventional commits, one per logical change, plus a changelog for end users. Also shows the changelog as Markdown and makes releases, with `/commit release`.
   - When: The work is done. You review and push.
-  - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in.
-  - Writes: git, `CHANGELOG.json`, code when a check fails while committing
+  - Why: One commit per logical change keeps the history readable and easy to review. The changelog is written while the change is fresh, in words an end user understands, and in every language the project ships in. The version of each entry comes from the git tags, so a release needs no extra bookkeeping.
+  - Writes: git, `CHANGELOG.json`, code when a check fails while committing, a tag and the remote when you release
 - **`retro`**: Looks back on how you or your team and the agent work together. Keeps what works and ends with a few actions.
   - When: Now and then, for example after a finished feature, or when working together feels rough.
   - Why: Actions from a retro are easily forgotten. Here each one has a reason and a goal you can observe, and lives in the tracker. The next retro starts by checking whether it worked. The agent brings findings too, also from earlier agent sessions if you allow it, but you judge what was good or bad. It works like a retro board, shown as a page in the browser that updates as you go: with `/retro collect` each member puts up cards, their own and some from their agent sessions, and nothing is shared before they approve it. With `/retro hold` the team discusses every card and decides on the actions. It is the only skill that changes the working agreement, which applies to all your projects.

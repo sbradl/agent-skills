@@ -19,6 +19,14 @@
     {
       "id": "design-saved-on-issue",
       "en": "/design saves the finished design as a note on the issue, and /build carries on from it."
+    },
+    {
+      "id": "commit-shows-changelog",
+      "en": "/commit can show the changelog as Markdown, in any of its languages, whole or for one release."
+    },
+    {
+      "id": "commit-makes-releases",
+      "en": "Make a release with /commit release: it shows what is new, asks for the version, then tags and pushes once you agree."
     }
   ],
   "changed": [
