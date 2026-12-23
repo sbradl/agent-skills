@@ -1,4 +1,4 @@
-# agile-skills
+# agent-skills
 
 Skills for Claude Code that keep the decisions with you. You decide what gets built, in which order, how it is designed and when it is done. The agent points out risks and does the building.
 
@@ -82,15 +82,15 @@ Link the skills into the project:
 
 ```sh
 mkdir -p .claude/skills
-ln -s /path/to/agile-skills/WORKING-AGREEMENT.md .claude/
-ln -s /path/to/agile-skills/skills/* .claude/skills/
+ln -s /path/to/agent-skills/WORKING-AGREEMENT.md .claude/
+ln -s /path/to/agent-skills/skills/* .claude/skills/
 ```
 
 The working agreement has to be linked as well, because the skills look for it two folders up.
 
 After that, start with `/setup`. Apart from `research`, no skill starts on its own. They run when called.
 
-The repo also has a plugin manifest, so `claude --plugin-dir /path/to/agile-skills` should work too. The skills are then called `/agile-skills:setup` and so on. That route is little tested.
+The repo also has a plugin manifest, so `claude --plugin-dir /path/to/agent-skills` should work too. The skills are then called `/agent-skills:setup` and so on. That route is little tested.
 
 ## License
 
