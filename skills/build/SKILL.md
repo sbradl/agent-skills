@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Read [`../../WORKING-AGREEMENT.md`](../../WORKING-AGREEMENT.md) first; it governs this run. This skill needs `docs/setup.md` to reach the issue and to commit.
 
-Every build starts with a design session, however small the issue, unless the issue already carries a design. In every case, all production code is written test-driven, as Kent Beck describes it in "Canon TDD": a list of tests, then one test at a time through red, green and refactor. The **design is the user's**, and so is the decision **what to test**: they propose, you build.
+Every build starts with a design session, however small the issue, unless the issue already carries a design. In every case, all production code is written test-driven, as Kent Beck describes it in "Canon TDD": a list of tests, then one test at a time through red, green and refactor. A review of each test before its code is our addition. The **design is the user's**, and so is the decision **what to test**: they propose, you build.
 
 ## Your part in the design
 
@@ -47,6 +47,13 @@ Brief each subagent with the sketch, the one test from the list, the files conce
 
 - **Red subagent.** Writes the test: setup, call and assertions. This is where it is decided how the new behaviour is called. Works out the expected values from the requirement, never by copying what the code returns. Adds just enough for the test to compile and run to its assert: an empty method where nothing is returned, a degenerate return value such as `null` otherwise. Then runs the test.
   Done when the test fails for the **right reason**: the assert the test itself wrote. A compile error or an exception from unfinished code (`NotImplemented` and the like) is the wrong reason; keep working until the assert is what fails. A test that passes at once comes back to the user.
+- **Test review subagent.** A fresh one, before any code is written for the test. It gets the requirement behind the test as well, reads only, and changes nothing. It asks whether the test keeps the promise of its name:
+  - **As strong as its name.** The assertion checks exactly what the name says: the full text, the order, that something is absent.
+  - **Can fail.** For each assertion it names a mistake in the code that would make it fail. An expected value worked out the way the code would do it fails this check. So does one that an empty or zero result would meet, or a setup in which the difference the name speaks of cannot show.
+  - **From outside.** It calls the behaviour the way its users do. It reaches into no internals and needs nothing that the code would offer only for tests.
+
+  Each finding names the place, what the name promises, and what the test really checks. The red subagent fixes the findings and proves the test red again, then a fresh reviewer looks once more. When the second review still has findings, bring them to the user.
+  Done when a review has no findings, or when the user has decided on those that are left.
 - **Green subagent.** A fresh one. Writes the minimal production code that satisfies the test, choosing the simplest transformation by Uncle Bob's Transformation Priority Premise. It leaves the tests as they are and does not refactor. Then runs the tests.
   Done when the whole suite is green.
 - **Refactor subagent.** A fresh one, on green only. This is where the inside of the code gets its design. Looks at the new code and what it touches, tests included, and improves it by "What good code looks like" and "What good tests look like" in [`../review-code/SKILL.md`](../review-code/SKILL.md). The behaviour stays the same, and no test loses an assertion or gets weaker. Goes no further than this step needs: duplication is a hint, not a command, and finding nothing to improve is a good result. Runs the tests after each change.
@@ -55,4 +62,4 @@ Brief each subagent with the sketch, the one test from the list, the files conce
 - **Commit**, once the refactoring is done and the suite is green. Follow [`../commit/SKILL.md`](../commit/SKILL.md) with the files of this cycle only, and leave its Changelog step for the last commit of the build. Each cycle is then a safe point to return to. Subagents never commit.
 - **New cases.** Whoever finds a case that is missing adds it to the list, at any time; it waits there for its turn. Tell the user what was added. When the requirement does not say what should happen in that case, ask them. When a new case shows that finished work was on the wrong track, stop and ask the user whether to go on or to start over with the tests in another order.
 - **The user's turn.** Every nth cycle the user writes one half themselves, so they stay in the code. Take n from the invocation, otherwise from `User's turn` in `docs/setup.md`; when neither gives it, ask before the loop starts. `never` switches the turns off.
-  On such a cycle, name the test that is up and ask the user which half they write: the test or the implementation. A subagent does the other half as usual. Wait until the user says they are done, then run the tests yourself and hold their half to the same Done rule. When it misses the rule, show the output and leave the fix to them. Their code stays as they wrote it, unless they agree to a refactoring.
+  On such a cycle, name the test that is up and ask the user which half they write: the test or the implementation. A subagent does the other half as usual. Wait until the user says they are done, then run the tests yourself and hold their half to the same Done rule. A test they wrote gets the test review too; its findings go to them. When it misses the rule, show the output and leave the fix to them. Their code stays as they wrote it, unless they agree to a refactoring.

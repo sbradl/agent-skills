@@ -27,6 +27,10 @@
     {
       "id": "commit-makes-releases",
       "en": "Make a release with /commit release: it shows what is new, asks for the version, then tags and pushes once you agree."
+    },
+    {
+      "id": "build-reviews-tests-first",
+      "en": "In /build, a fresh agent checks that each test proves what its name says, before any code is written for it."
     }
   ],
   "changed": [
